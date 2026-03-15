@@ -1,0 +1,12 @@
+encodings_to_try = ["utf-8", "cp1252", "latin-1"]
+last_error = None
+for enc in encodings_to_try:
+    try:
+        data = pd.read_csv('Sample_Superstore.csv', encoding=enc)
+        break
+    except Exception as e:
+        last_error = e
+else:
+    raise last_error
+
+data.head()
